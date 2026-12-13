@@ -510,8 +510,8 @@ if (document.readyState === 'loading') {
    ============================================================ */
 
 // 出发时刻（北京时间，作为倒计时锚点）
-const TRIP_START_ISO = '2027-05-12T01:10:00+08:00';
-const TRIP_END_ISO   = '2027-05-23T20:00:00+08:00';
+const TRIP_START_ISO = '2027-05-12T01:40:00+08:00';
+const TRIP_END_ISO   = '2027-05-23T10:50:00+08:00';
 
 // Google Maps helpers
 const gmapSearch = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -528,11 +528,11 @@ const gmapDir = (waypoints) => {
 const days = [
   {
     n: 1, date: '2027-05-12', weekday: '周三', tzCity: 'Roma (UTC+2)',
-    title: '国内 → 罗马', theme: '首日回血',
-    stay: 'Crosti Hotel · Termini 东北侧', transport: '国际航班 + Leonardo Express 机场快线 + 罗马地铁 B 线',
+    title: '成都 → 罗马', theme: '首日回血',
+    stay: 'Crosti Hotel · Termini 东北侧', transport: '四川航空直飞 + Leonardo Express 机场快线 + 罗马地铁 B 线',
     routeDay: ['Roma Termini', 'Colosseo, Roma', 'Pantheon, Roma', 'Fontana di Trevi, Roma'],
     events: [
-      { time: '01:10 – 07:10', type: 'transit', title: '国内 ✈ 罗马 FCO', desc: '夜航直飞，机上尽量休息。罗马此时是<em>前一日夜里 19:10 起飞的第二天早晨</em>。' },
+      { time: '01:40 – 07:00', type: 'transit', title: '成都天府 TFU ✈ 罗马 FCO', desc: '四川航空夜航直飞：<em>北京时间 01:40 起飞，罗马时间 07:00 落地</em>（约 11h20m），机上尽量睡。' },
       { time: '08:30 – 13:00', type: 'rest', title: '入城 → 酒店回血', place: 'Crosti Hotel, Via Castelfidardo 54, Roma', desc: '搭 Leonardo Express（约 32 min，€14）到 Termini，<em>出站往东北走约 5 分钟</em>到酒店。寄存行李，进房补觉，享用罗马意面午餐。' },
       { time: '14:30 – 15:30', type: 'attraction', title: '斗兽场 + 君士坦丁凯旋门（外景打卡）', place: 'Colosseo, Roma', desc: '地铁 B 线 Colosseo 出站即达。' },
       { time: '16:00 – 17:30', type: 'attraction', title: '万神殿（入内）', place: 'Pantheon, Roma', tag: '建议预约', desc: '2023 起收 5 € 门票，<em>官网提前预约可免排队</em>。若现场买票，走最左边 cash only 通道最快。' },
@@ -666,23 +666,22 @@ const days = [
   },
   {
     n: 11, date: '2027-05-22', weekday: '周六', tzCity: 'Paris → 空中',
-    title: '巴黎 → 国内', theme: '终极狂欢',
-    stay: '飞机上', transport: '地铁 12 / 8 号线 + 出租车 / Uber 至 CDG',
-    routeDay: ['Sacré-Cœur', 'Galeries Lafayette', 'CDG Airport'],
+    title: '巴黎 → 成都', theme: '满载而归',
+    stay: '飞机上（中转）', transport: '出租车 / Uber 至 CDG + 国际航班',
+    routeDay: ['Hôtel Vice Versa, 213 Rue de la Croix Nivert, Paris', 'Charles de Gaulle Airport, Paris'],
     events: [
-      { time: '09:00 – 09:15', type: 'rest', title: '退房 · 行李寄存在酒店',       place: 'Hôtel Vice Versa, 213 Rue de la Croix Nivert, Paris', desc: '箱子交给前台寄存，轻装出门。' },
-            { time: '09:45 – 11:45', type: 'attraction', title: '蒙马特高地 · 圣心大教堂 · 爱墙', place: 'Basilique du Sacré-Cœur, Paris', desc: '步行约 7 分钟到 Porte de Versailles 站，<em>12 号线直达 Abbesses 站，不用换乘</em>，约 35 分钟。晨间人少，<em>避开绑彩绳骗术</em>。' },
-      { time: '12:15 – 14:30', type: 'attraction', title: '老佛爷百货 · 终极购物 · 退税', place: 'Galeries Lafayette Haussmann, Paris', desc: '12 号线坐到 Saint-Lazare 或 Madeleine，步行 5 分钟。百货公司内自助机可直接扫描打印退税单。14:30 从 Opéra 站坐 <em>8 号线直达 Boucicaut</em>，步行约 8 分钟回酒店取行李（共约 35 分钟）。' },
-      { time: '15:30 →', type: 'transit', title: '奔向 CDG 机场 · PABLO 电子退税 · 登机', place: 'Charles de Gaulle Airport, Paris', tag: '⚠️核对航班', desc: '<em>从酒店直接叫出租车或 Uber</em>，到 CDG 约 60-75 分钟，出租车固定价约 €65-70。<em>起飞前 4 小时出发</em>，到机场先做 PABLO 电子退税再托运。' },
+      { time: '07:00 – 07:50', type: 'food', title: '早餐 · 退房', place: 'Hôtel Vice Versa, 213 Rue de la Croix Nivert, Paris', desc: '前一晚把箱子收好，早餐后退房。<em>要退税的商品和退税单放随身包</em>，别托运。' },
+      { time: '08:00 – 09:15', type: 'transit', title: '酒店打车 → CDG 机场', place: 'Charles de Gaulle Airport, Paris', desc: '<em>从酒店直接叫出租车或 Uber</em>，周六早上约 50-70 分钟，出租车固定价约 €65。前一晚可以让前台帮忙预约出租车。' },
+      { time: '09:15 – 12:20', type: 'transit', title: 'PABLO 电子退税 · 值机 · 登机', place: 'Charles de Gaulle Airport, Paris', tag: '⚠️核对航站楼', desc: '<em>起飞前 3 小时到机场</em>。有退税单的先去 PABLO 机扫描（绿灯 = 通过），再值机托运、过安检出境。<em>中转航班：值机时确认行李直挂成都天府</em>。12:20 起飞。' },
     ],
   },
   {
-    n: 12, date: '2027-05-23', weekday: '周日', tzCity: '国内 (UTC+8)',
-    title: '抵达国内', theme: '完美收官',
+    n: 12, date: '2027-05-23', weekday: '周日', tzCity: '成都 (UTC+8)',
+    title: '抵达成都', theme: '完美收官',
     stay: '家 🏠', transport: '',
     routeDay: [],
     events: [
-      { time: '全天', type: 'rest', title: '安全抵达 · 倒时差', desc: '带着满满的艺术与湖光山色回忆结束这场慢享假期。' },
+      { time: '北京时间 10:50', type: 'transit', title: '抵达成都天府国际机场 TFU', desc: '经中转，北京时间 10:50 落地。带着满满的艺术与湖光山色回忆结束这场慢享假期。' },
     ],
   },
 ];
@@ -707,7 +706,7 @@ const bookings = [
 
 const todos = [
   // ═══ Tier 0 · 现在（2026.10-11）· 机票占位 ═══
-  { text: '<b>📅 现在（2026.10-11）</b>：预订<b>可全退款</b>的国际机票（国航 / 意航 / 法航 · 选 Y 或 M 舱可退，或用航司 48h 免费取消政策），2 人合计 ¥18,000-20,000。<em>用可退款票占位，等签证下来再确认</em>', done: false },
+  { text: '<b>📅 现在（2026.10-11）</b>：国际机票 ✅ 已订四川航空往返：<b>5.12 成都天府 01:40 → 罗马 07:00</b>（直飞）· <b>5.22 巴黎 CDG 12:20 → 成都天府 5.23 10:50</b>（中转）', done: true },
   { text: '<b>📅 2026.12 - 2027.1 初</b>：<b>签证预备</b>—— 找银行开户咨询在职证明流程 · 检查护照有效期（&gt; 2027.8.23）· 整理户口本 · 确认妈妈退休金流水银行', done: false },
   { text: '<b>📅 2027.1 上旬</b>：<b>签证材料集齐</b>—— 银行开在职证明 + 存款证明 + 6 个月流水 · 妈妈退休证复印 · 写英文行程单 · 买 €30,000+ 境外医疗保险', done: false },
   { text: '<b>📅 2027.1 上旬</b>：VFS Global 官网预约 1 月下 ~ 2 月初的递签时段', done: false },
@@ -1095,7 +1094,7 @@ function updateFocus() {
   if (now < start) {
     target = start;
     label = '距离启程';
-    title = 'Day 1 · 罗马夜航 · 国内 → FCO';
+    title = 'Day 1 · 四川航空夜航 · 成都 → 罗马 FCO';
   } else if (now < end) {
     // 找到下一个事件
     const next = findNextEvent(now);
