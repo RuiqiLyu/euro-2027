@@ -250,9 +250,9 @@ footer .sep { margin: 0 8px; opacity: .5; }
 <header class="hero">
   <div class="row">
     <div>
-      <div class="kicker">A Slow Grand Tour · Roma · Firenze · Milano · Interlaken · Paris</div>
+      <div class="kicker">A Slow Grand Tour · Firenze · Roma · Milano · Grindelwald · Paris</div>
       <h1>法意瑞 12 日慢享全景</h1>
-      <div class="subtitle">2027 年 5 月 12 日 → 5 月 23 日 · 意大利文艺复兴、阿尔卑斯湖光山色、塞纳河光影</div>
+      <div class="subtitle">2027 年 5 月 12 日 → 5 月 23 日 · 意大利文艺复兴、阿尔卑斯雪山、塞纳河光影</div>
       <div class="flag-row">🇮🇹 &nbsp; 🇨🇭 &nbsp; 🇫🇷</div>
       <nav class="nav-bar">
         <a href="./index.html" class="active">🗺️ 行程主页</a>
@@ -285,9 +285,9 @@ footer .sep { margin: 0 8px; opacity: .5; }
   <div class="map-wrap">
     <div id="tripMap"></div>
     <div class="map-legend">
-      <span><span class="dot" style="background:#c8583a"></span>D4 · 罗马 → 佛罗伦萨</span>
-      <span><span class="dot" style="background:#b78e3c"></span>D6 · 佛罗伦萨 → 米兰</span>
-      <span><span class="dot" style="background:#2a6b5c"></span>D7 · 米兰 → 因特拉肯</span>
+      <span><span class="dot" style="background:#c8583a"></span>D3 · 罗马 → 佛罗伦萨</span>
+      <span><span class="dot" style="background:#b78e3c"></span>D5 · 佛罗伦萨 → 米兰</span>
+      <span><span class="dot" style="background:#2a6b5c"></span>D6 · 米兰 → 格林德瓦</span>
       <span><span class="dot" style="background:#395486"></span>D9 · 瑞士 → 巴黎</span>
     </div>
     <div class="map-hint">💡 <b>双指缩放 / 拖动</b>查看细节 · 点击城市看行程</div>
@@ -306,7 +306,7 @@ footer .sep { margin: 0 8px; opacity: .5; }
   <details class="collapsible">
     <summary>
       <h2><span class="num">iii.</span>场馆 · 交通官方订票入口 <span class="toggle-hint"><span class="hint-closed">点击展开 ▾</span><span class="hint-open">点击收起 ▴</span></span></h2>
-      <div class="summary-line">14 个官方链接 · ⏰ 建议下单时机 · 按时间顺序排列</div>
+      <div class="summary-line">15 个官方链接 · ⏰ 建议下单时机 · 按时间顺序排列</div>
     </summary>
     <div class="book-grid" id="bookGrid"></div>
   </details>
@@ -317,7 +317,7 @@ footer .sep { margin: 0 8px; opacity: .5; }
   <details class="collapsible">
     <summary>
       <h2><span class="num">iv.</span>待办清单 <span class="toggle-hint"><span class="hint-closed">点击展开 ▾</span><span class="hint-open">点击收起 ▴</span></span></h2>
-      <div class="summary-line">按时间顺序 28 项 · 从现在订机票到出发前 1 天</div>
+      <div class="summary-line">按时间顺序 31 项 · 从现在订机票到出发前 1 天</div>
     </summary>
     <div class="card">
       <p style="font-size:12px; color:var(--ink-3); margin-bottom:8px;">按"待办清单不做勾选"的原则，这里是纯列表。<b>办完一项告诉我，我改文件</b>，避免同行人看到的状态不一样。</p>
@@ -462,13 +462,12 @@ function initTripMap() {
 
   // 城市坐标 (纬度, 经度) + 颜色 + 标签
   const cities = [
-    { name: 'Roma',        latlng: [41.9028, 12.4964], color: '#c8583a', label: 'D1-4', days: '5.12 – 5.15 · 斗兽场 · 梵蒂冈 · 圣彼得' },
-    { name: 'Firenze',     latlng: [43.7696, 11.2558], color: '#b78e3c', label: 'D4-6', days: '5.15 – 5.17 · 文艺复兴之城' },
-    { name: 'Pisa',        latlng: [43.7228, 10.4017], color: '#b78e3c', label: '·',    days: '5.16 下午 · 比萨斜塔支线', small: true },
-    { name: 'Milano',      latlng: [45.4642,  9.1900], color: '#b78e3c', label: 'D6-7', days: '5.17 – 5.18 · 米兰大教堂' },
-    { name: 'Interlaken',  latlng: [46.6863,  7.8632], color: '#2a6b5c', label: 'D7-9', days: '5.18 – 5.20 · 布里恩茨湖 · 格林德瓦小镇' },
-    { name: 'Grindelwald', latlng: [46.6244,  8.0413], color: '#2a6b5c', label: '·',    days: '5.19 上午 · 格林德瓦小镇支线', small: true },
-    { name: 'Paris',       latlng: [48.8566,  2.3522], color: '#395486', label: 'D9-11', days: '5.20 – 5.22 · 埃菲尔铁塔 · 卢浮宫 🗼' },
+    { name: 'Roma',        latlng: [41.9028, 12.4964], color: '#c8583a', label: 'D1-3', days: '5.12 – 5.14 · 罗马斗兽场 · 梵蒂冈' },
+    { name: 'Firenze',     latlng: [43.7696, 11.2558], color: '#b78e3c', label: 'D3-5', days: '5.14 – 5.16 · 文艺复兴之城' },
+    { name: 'Pisa',        latlng: [43.7228, 10.4017], color: '#b78e3c', label: '·',    days: '5.15 下午 · 比萨斜塔支线', small: true },
+    { name: 'Milano',      latlng: [45.4642,  9.1900], color: '#b78e3c', label: 'D5-6', days: '5.16 – 5.17 · 米兰大教堂 · 时尚之都' },
+    { name: 'Grindelwald', latlng: [46.6244,  8.0413], color: '#2a6b5c', label: 'D6-9', days: '5.17 – 5.20 · 瀑布山谷 · 雪山小镇 · 布里恩茨湖' },
+    { name: 'Paris',       latlng: [48.8566,  2.3522], color: '#395486', label: 'D9-11', days: '5.20 – 5.22 · 塞纳河 · 卢浮宫 🗼' },
   ];
 
   cities.forEach(c => {
@@ -485,10 +484,10 @@ function initTripMap() {
 
   // 路线段（用大圆曲线感的多点 polyline）
   const routes = [
-    { pts: [[41.9028, 12.4964], [43.7696, 11.2558]], color: '#c8583a', label: 'D4 罗马 → 佛罗伦萨' },
-    { pts: [[43.7696, 11.2558], [45.4642,  9.1900]], color: '#b78e3c', label: 'D6 佛罗伦萨 → 米兰' },
-    { pts: [[45.4642,  9.1900], [46.6863,  7.8632]], color: '#2a6b5c', label: 'D7 米兰 → 因特拉肯' },
-    { pts: [[46.6863,  7.8632], [48.8566,  2.3522]], color: '#395486', label: 'D9 瑞士 → 巴黎' },
+    { pts: [[41.9028, 12.4964], [43.7696, 11.2558]], color: '#c8583a', label: 'D3 罗马 → 佛罗伦萨' },
+    { pts: [[43.7696, 11.2558], [45.4642,  9.1900]], color: '#b78e3c', label: 'D5 佛罗伦萨 → 米兰' },
+    { pts: [[45.4642,  9.1900], [46.6244,  8.0413]], color: '#2a6b5c', label: 'D6 米兰 → 格林德瓦' },
+    { pts: [[46.6244,  8.0413], [48.8566,  2.3522]], color: '#395486', label: 'D9 瑞士 → 巴黎' },
   ];
   routes.forEach(r => {
     L.polyline(r.pts, { color: r.color, weight: 4, opacity: 0.75, smoothFactor: 1 })
@@ -529,67 +528,51 @@ const gmapDir = (waypoints) => {
 const days = [
   {
     n: 1, date: '2027-05-12', weekday: '周三', tzCity: 'Roma (UTC+2)',
-    title: '国内 → 罗马', theme: '首日回血 · 轻松夜游',
-    stay: 'Hotel St Martin by OMNIA · Termini 东北侧', transport: '国际航班 + Leonardo Express 机场快线 + 步行',
-    routeDay: ['Hotel St Martin by OMNIA, Roma', 'Pantheon, Roma', 'Fontana di Trevi, Roma'],
+    title: '国内 → 罗马', theme: '首日回血',
+    stay: 'Crosti Hotel · Termini 东北侧', transport: '国际航班 + Leonardo Express 机场快线 + 罗马地铁 B 线',
+    routeDay: ['Roma Termini', 'Colosseo, Roma', 'Pantheon, Roma', 'Fontana di Trevi, Roma'],
     events: [
       { time: '01:10 – 07:10', type: 'transit', title: '国内 ✈ 罗马 FCO', desc: '夜航直飞，机上尽量休息。罗马此时是<em>前一日夜里 19:10 起飞的第二天早晨</em>。' },
-      { time: '08:30 – 13:00', type: 'rest', title: '入城 → 酒店寄存行李 → 补觉', place: 'Hotel St Martin by OMNIA, Roma', desc: '搭 Leonardo Express（约 32 min，€14）到 Termini，<em>出站往东北走约 8 分钟</em>到酒店。先寄存行李，能提前入住就进房补觉。' },
-      { time: '13:00 – 16:30', type: 'rest', title: '午饭 · 继续休息倒时差', desc: '今天唯一任务是把觉补回来，下午不安排景点。' },
-      { time: '17:00 – 18:15', type: 'attraction', title: '万神殿（入内）', place: 'Pantheon, Roma', tag: '建议预约', desc: '门票 5 €，<em>官网提前预约免排队</em>，傍晚光线从穹顶圆洞斜射进来最好看。' },
-      { time: '18:30 – 20:30', type: 'attraction', title: '特雷维喷泉夜景 · 晚餐', place: 'Fontana di Trevi, Roma', desc: '从万神殿步行 10 分钟。夜灯亮起后再去，背对喷泉抛一枚硬币。附近吃罗马培根蛋面 (Carbonara)。' },
+      { time: '08:30 – 13:00', type: 'rest', title: '入城 → 酒店回血', place: 'Crosti Hotel, Via Castelfidardo 54, Roma', desc: '搭 Leonardo Express（约 32 min，€14）到 Termini，<em>出站往东北走约 5 分钟</em>到酒店。寄存行李，进房补觉，享用罗马意面午餐。' },
+      { time: '14:30 – 15:30', type: 'attraction', title: '斗兽场 + 君士坦丁凯旋门（外景打卡）', place: 'Colosseo, Roma', desc: '地铁 B 线 Colosseo 出站即达。' },
+      { time: '16:00 – 17:30', type: 'attraction', title: '万神殿（入内）', place: 'Pantheon, Roma', tag: '建议预约', desc: '2023 起收 5 € 门票，<em>官网提前预约可免排队</em>。若现场买票，走最左边 cash only 通道最快。' },
+      { time: '18:00 – 20:00', type: 'attraction', title: '特雷维喷泉夜游 · 晚餐', place: 'Fontana di Trevi, Roma', desc: '夜灯亮起后再去，人少又出片。' },
     ],
   },
   {
     n: 2, date: '2027-05-13', weekday: '周四', tzCity: 'Roma (UTC+2)',
-    title: '罗马 · 梵蒂冈博物馆', theme: '艺术殿堂 · 半天就好',
-    stay: '同上', transport: '地铁 A 线 Termini ⇄ Ottaviano + 步行',
-    routeDay: ['Hotel St Martin by OMNIA, Roma', 'Musei Vaticani', 'Piazza Navona, Roma'],
+    title: '罗马', theme: '古迹经典 · 梵蒂冈日',
+    stay: '同上 · Crosti Hotel', transport: '地铁 A 线 Termini ⇄ Ottaviano + 步行',
+    routeDay: ['Musei Vaticani', 'Cappella Sistina', 'Basilica di San Pietro'],
     events: [
-      { time: '08:15 – 08:45', type: 'transit', title: '酒店 → 梵蒂冈博物馆', desc: '步行到 Termini 坐<em>地铁 A 线到 Ottaviano</em>（约 15 分钟），出站步行 8 分钟到博物馆入口。' },
-      { time: '09:00 – 12:30', type: 'attraction', title: '梵蒂冈博物馆 + 西斯廷礼拜堂', place: 'Musei Vaticani, Vatican City', tag: '需预约', desc: '跟讲解器慢看拉斐尔画室；<em>西斯廷《创世纪》《最后的审判》为重点</em>。<em>西斯廷不能拍照、必须小声</em>。圣彼得大教堂留到明天早上，今天看完就走。' },
-      { time: '12:30 – 14:00', type: 'food', title: 'Prati 区午餐', desc: '博物馆东边的 Prati 街区餐馆便宜好吃，避开广场周边的旅游团餐厅。' },
-      { time: '14:00 – 17:30', type: 'rest', title: '🏨 回酒店午休', desc: '博物馆走下来很累，<em>下午完整休息</em>，晚上再出门。' },
-      { time: '18:00 – 20:30', type: 'attraction', title: '纳沃纳广场 · 晚餐', place: 'Piazza Navona, Roma', desc: '贝尼尼四河喷泉 + 街头艺人，傍晚最热闹。打车约 €12，或坐 64 路公交。' },
+      { time: '09:00 – 13:00', type: 'attraction', title: '梵蒂冈博物馆 + 西斯廷礼拜堂', place: 'Musei Vaticani, Vatican City', tag: '需预约', desc: '跟讲解器慢看拉斐尔画室；<em>西斯廷《创世纪》为重点</em>。<em>西斯廷不能拍照、必须小声</em>。' },
+      { time: '13:00 – 14:30', type: 'food', title: '梵蒂冈城墙外午餐 · 咖啡馆坐下 1.5h', desc: '避开广场周边旅游团餐厅。<em>这 1.5h 是全天恢复体力的关键，别省</em>。' },
+      { time: '14:30 – 17:30', type: 'attraction', title: '圣彼得大教堂 · 观三宝', place: 'Basilica di San Pietro, Vatican City', desc: '<em>下午 14:30 广场安检队约 30-60 min，比中午 11-14 点的 1.5-2h 短得多</em>。观<em>米开朗基罗《圣殇》、贝尼尼青铜华盖、圣彼得雕像</em>。<em>不登穹顶</em>，看完在广场拍柱廊全景。<br><b>⚡ 省时替代路线</b>：想省这段排队，可放弃午休、13:30 从西斯廷礼拜堂右手边小门走内部通道直通圣彼得（不严查，但连续 8h 会累）。' },
+      { time: '18:00 – 19:30', type: 'rest', title: '台伯河散步 · 圣天使堡外景', place: 'Castel Sant\'Angelo, Roma', desc: '傍晚光线适合拍照。' },
     ],
   },
   {
-    n: 3, date: '2027-05-14', weekday: '周五', tzCity: 'Roma (UTC+2)',
-    title: '罗马 · 圣彼得 + 斗兽场', theme: '清晨教堂 · 午后古罗马',
-    stay: '同上', transport: '地铁 A 线（Ottaviano）+ 地铁 B 线（Colosseo）',
-    routeDay: ['Basilica di San Pietro', 'Hotel St Martin by OMNIA, Roma', 'Colosseo, Roma', 'Foro Romano'],
+    n: 3, date: '2027-05-14', weekday: '周五', tzCity: 'Firenze (UTC+2)',
+    title: '罗马 → 佛罗伦萨', theme: '文艺复兴入城',
+    stay: 'BB Hotels Smarthotel Derose · 阿诺河边', transport: 'Italo/Trenitalia 高铁（约 1h30）+ 出租车 + 步行',
+    routeDay: ['Firenze SMN', 'Galleria dell\'Accademia', 'Duomo di Firenze', 'Piazzale Michelangelo'],
     events: [
-      { time: '07:00 – 07:30', type: 'transit', title: '酒店 → 圣彼得广场', desc: '地铁 A 线到 Ottaviano，步行 10 分钟。<em>穿遮肩遮膝的衣服</em>，不然安检会拦。' },
-      { time: '07:30 – 09:00', type: 'attraction', title: '圣彼得大教堂 · 观三宝', place: 'Basilica di San Pietro, Vatican City', tag: '免费', desc: '<em>7 点开门，清晨几乎不排队</em>，殿内空旷安静。看<em>米开朗基罗《圣殇》、贝尼尼青铜华盖、圣彼得雕像</em>。<em>不登穹顶</em>，出来在广场拍柱廊全景。' },
-      { time: '09:00 – 10:00', type: 'food', title: 'Borgo Pio 早午餐', desc: '广场旁的小巷，卡布奇诺 + 牛角包，慢慢吃。' },
-      { time: '10:30 – 13:30', type: 'rest', title: '🏨 回酒店休息 · 午饭', desc: '中午最热的时候在室内，下午才有体力走古罗马遗址。' },
-      { time: '14:30 – 17:30', type: 'attraction', title: '斗兽场 + 古罗马广场 + 帕拉丁山', place: 'Colosseo, Roma', tag: '需预约', desc: '地铁 B 线 Castro Pretorio → Colosseo 只要 3 站。<em>联票按时段入场</em>，先进斗兽场，再走古罗马广场和帕拉丁山。遗址里没有树荫，<em>带帽子和水</em>。' },
-      { time: '18:00 – 20:00', type: 'food', title: 'Monti 区晚餐', place: 'Monti, Roma', desc: '斗兽场北边的老街区，小餐馆多，晚上很有气氛。' },
+      { time: '08:30 – 11:00', type: 'transit', title: '罗马 Termini → 佛罗伦萨 SMN 高铁', tag: '需订票', desc: '早鸟票便宜近半，建议提前 30 天在 Italo 或 Trenitalia 官网出票。' },
+      { time: '11:00 – 13:00', type: 'rest', title: '打车到酒店 · 简餐', place: 'BB Hotels Smarthotel Derose, Firenze', desc: '酒店离 SMN 步行约 15 分钟，<em>拖箱子直接打车约 €10</em>。寄存行李后在附近吃个 panino。' },
+      { time: '13:30 – 15:30', type: 'attraction', title: '学院美术馆 · 米开朗基罗《大卫》原作', place: 'Galleria dell\'Accademia, Firenze', tag: '需预约', desc: '<em>官网提前 1 个月预约</em>，分时段入场。' },
+      { time: '15:45 – 17:00', type: 'attraction', title: '圣母百花大教堂广场', place: 'Duomo di Firenze', desc: '外墙红白绿大理石令人叹为观止；若<em>登顶 Brunelleschi 圆顶</em>需单独预约。' },
+      { time: '17:00 – 18:30', type: 'rest', title: '回酒店歇脚', desc: '5 月中旬日落约 20:30，先回去休息一下。' },
+      { time: '19:00 – 21:00', type: 'attraction', title: '米开朗基罗广场 · 日落', place: 'Piazzale Michelangelo, Firenze', desc: '打车或坐 12 路公交上去。买杯起泡酒，看红顶古城落日，之后在河对岸 Oltrarno 区吃晚饭。' },
     ],
   },
   {
     n: 4, date: '2027-05-15', weekday: '周六', tzCity: 'Firenze (UTC+2)',
-    title: '罗马 → 佛罗伦萨', theme: '文艺复兴入城',
-    stay: 'BB Hotels Smarthotel Derose · 阿诺河边', transport: 'Italo/Trenitalia 高铁（约 1h35）+ 出租车 + 步行',
-    routeDay: ['Firenze SMN', 'BB Hotels Smarthotel Derose, Firenze', 'Galleria dell\'Accademia', 'Duomo di Firenze', 'Piazzale Michelangelo'],
-    events: [
-      { time: '09:00 – 10:00', type: 'rest', title: '早餐 · 退房', desc: '不赶时间，睡到自然醒。' },
-      { time: '10:30 – 12:05', type: 'transit', title: '罗马 Termini → 佛罗伦萨 SMN 高铁', tag: '需订票', desc: '早鸟票便宜近半，建议提前 30 天在 Italo 或 Trenitalia 官网出票。' },
-      { time: '12:15 – 13:30', type: 'rest', title: '打车到酒店 · 午饭', place: 'BB Hotels Smarthotel Derose, Firenze', desc: '酒店离 SMN 步行约 15 分钟，<em>拖箱子直接打车约 €10</em>。寄存行李后在附近吃午饭。' },
-      { time: '14:00 – 15:30', type: 'attraction', title: '学院美术馆 · 米开朗基罗《大卫》原作', place: 'Galleria dell\'Accademia, Firenze', tag: '需预约', desc: '<em>官网提前 1 个月预约</em>，分时段入场，周一闭馆。' },
-      { time: '15:45 – 17:00', type: 'attraction', title: '圣母百花大教堂广场', place: 'Duomo di Firenze', desc: '从美术馆步行 5 分钟。红白绿大理石外墙 + 乔托钟楼 + 洗礼堂铜门，在外面慢慢看。' },
-      { time: '17:00 – 18:30', type: 'rest', title: '回酒店歇脚', desc: '日落要 20:30 左右，先回去休息一下。' },
-      { time: '19:00 – 21:00', type: 'attraction', title: '米开朗基罗广场 · 日落', place: 'Piazzale Michelangelo, Firenze', desc: '打车或坐 12 路公交上去，看红顶古城日落，之后在河对岸 Oltrarno 区吃晚饭。' },
-    ],
-  },
-  {
-    n: 5, date: '2027-05-16', weekday: '周日', tzCity: 'Firenze (UTC+2)',
     title: '佛罗伦萨 · 比萨半日', theme: '优雅留白',
-    stay: '同上', transport: '全区步行 + 佛罗伦萨 ⇄ 比萨区间车（1h）',
+    stay: '同上', transport: '全区步行 + 佛罗伦萨↔比萨区间车（1h）',
     routeDay: ['Galleria degli Uffizi', 'Ponte Vecchio', 'Pisa Torre Pendente'],
     events: [
-      { time: '08:30 – 11:30', type: 'attraction', title: '乌菲兹美术馆（3h 精华）', place: 'Galleria degli Uffizi, Firenze', tag: '需预约', desc: '《维纳斯的诞生》《春》与达芬奇真迹。<em>今天是周日又逢圣灵降临节，人多，一定订 08:30 首场</em>；<em>专注 2-3 楼精品，一楼次要藏品跳过</em>。进馆前先看 B 站顾爷"AAAAA 博物馆"20 min 精讲。' },
-      { time: '11:30 – 13:00', type: 'food', title: '中央市场午餐 · 老桥漫步', place: 'Mercato Centrale Firenze', desc: '中央市场二楼美食广场周日照常营业。Lampredotto 牛肚包是佛罗伦萨市井名物。饭后走去老桥 (Ponte Vecchio) 拍照。' },
+      { time: '08:30 – 11:30', type: 'attraction', title: '乌菲兹美术馆（3h 精华）', place: 'Galleria degli Uffizi, Firenze', tag: '需预约', desc: '《维纳斯的诞生》《春》与达芬奇真迹。<em>官网每 15 min 一场分时段，抢不到 08:30 可选 09:00 / 09:15，早场都不挤</em>；<em>专注 2-3 楼精品，一楼次要藏品跳过</em>。进馆前先看 B 站顾爷"AAAAA 博物馆"20 min 精讲。' },
+      { time: '11:30 – 13:00', type: 'food', title: '中央市场午餐 · 老桥漫步', desc: 'Lampredotto 牛肚包是佛罗伦萨市井名物。饭后走去老桥 (Ponte Vecchio) 拍照。' },
       { time: '13:30 – 14:30', type: 'transit', title: 'Firenze SMN → Pisa S. Rossore 区间车', desc: '不需要预约，现买即走。' },
       { time: '15:00 – 16:30', type: 'attraction', title: '比萨极简打卡（1.5h 够）', place: 'Torre di Pisa', desc: '斜塔托手拍照 + 主教堂 + 洗礼堂<em>外景</em>，奇迹广场半小时就能拍完。<em>不建议登塔</em>（爬 294 级楼梯 + 20 € 门票，性价比低）。' },
       { time: '17:00 – 18:00', type: 'transit', title: 'Pisa → Firenze 返回', desc: '' },
@@ -597,62 +580,74 @@ const days = [
     ],
   },
   {
-    n: 6, date: '2027-05-17', weekday: '周一', tzCity: 'Milano (UTC+2)',
+    n: 5, date: '2027-05-16', weekday: '周日', tzCity: 'Milano (UTC+2)',
     title: '佛罗伦萨 → 米兰', theme: '高效动线',
-    stay: 'Andreola Central Hotel · 中央车站旁', transport: 'Frecciarossa / Italo 直达（约 2h）+ 米兰地铁',
-    routeDay: ['Milano Centrale', 'Andreola Central Hotel, Milano', 'Duomo di Milano', 'Galleria Vittorio Emanuele II'],
+    stay: 'Andreola Central Hotel · 中央车站旁', transport: 'Frecciarossa 直达动车（约 2h）+ 米兰地铁',
+    routeDay: ['Milano Centrale', 'Duomo di Milano', 'Galleria Vittorio Emanuele II'],
     events: [
       { time: '09:00 – 10:00', type: 'rest', title: '睡到自然醒 · 简单早餐 · 退房', desc: '意式早餐轻食：咖啡 + 牛角包 (cornetto) + 果汁，酒店或街角咖啡馆。' },
-      { time: '10:15 – 11:15', type: 'food', title: '打车到 SMN · 打包午餐', place: 'Mercato Centrale Firenze', desc: '<em>Mercato Centrale 距 SMN 步行 5 min</em>；或直接在 SMN 车站 grab-and-go 摊位买。推荐 <em>Panino con Porchetta（烤猪肉三明治）+ Focaccia + 一瓶起泡水</em>，带上车吃。' },
-      { time: '11:30 – 13:30', type: 'transit', title: '佛罗伦萨 SMN → 米兰中央车站', tag: '需订票', desc: 'Frecciarossa 或 Italo，车程 2h。<em>在车上从容吃刚才打包的 panino</em>。' },
-      { time: '13:45 – 14:15', type: 'rest', title: '酒店放行李', place: 'Andreola Central Hotel, Milano', desc: '酒店在中央车站东南侧，步行约 4 分钟，<em>不用穿过车站正门广场</em>。' },
-      { time: '14:45 – 17:30', type: 'attraction', title: '米兰大教堂 + 屋顶森林', place: 'Duomo di Milano', tag: '需预约', desc: '地铁 M3 黄线 Centrale → Duomo 4 站。<em>大教堂周一照常开放</em>，<em>买电梯票直达屋顶</em>看刺向天空的哥特尖顶。' },
+      { time: '10:15 – 11:15', type: 'food', title: 'SMN 车站 / Mercato Centrale 打包午餐', place: 'Mercato Centrale Firenze', desc: '<em>Mercato Centrale 距 SMN 步行 5 min</em>；或直接在 SMN 车站二楼 grab-and-go 摊位买。推荐 <em>Panino con Porchetta（烤猪肉三明治）+ Focaccia + 一瓶起泡水</em>，带上车吃比车上餐车便宜好吃 10 倍。' },
+      { time: '11:30 – 14:00', type: 'transit', title: '佛罗伦萨 SMN → 米兰中央车站', tag: '需订票', desc: 'Frecciarossa 或 Italo，车程 2h。<em>在车上从容吃刚才打包的 panino</em>。到站后<em>酒店在车站东南侧步行约 4 分钟</em>，先放行李。' },
+      { time: '14:30 – 17:30', type: 'attraction', title: '米兰大教堂 + 屋顶森林', place: 'Duomo di Milano', tag: '需预约', desc: '<em>买电梯票直达屋顶</em>看刺向天空的哥特尖顶。教堂内部 + 屋顶合计 3h。' },
       { time: '17:30 – 18:30', type: 'attraction', title: '埃马努埃莱二世长廊', place: 'Galleria Vittorio Emanuele II, Milano', desc: '据说踩着牛纹地砖上的"关键部位"转三圈会带来好运。' },
       { time: '19:00 – 20:30', type: 'food', title: '晚餐 · 米兰烩饭 (Risotto alla Milanese)', desc: '藏红花金黄色，米兰名菜。' },
     ],
   },
   {
-    n: 7, date: '2027-05-18', weekday: '周二', tzCity: 'Interlaken (UTC+2)',
-    title: '米兰 → 瑞士因特拉肯', theme: '丝滑入瑞',
-    stay: '因特拉肯东站附近', transport: '跨国 EC 列车 Milano → Spiez → Interlaken Ost（约 3.5-4h）',
-    routeDay: ['Milano Centrale', 'Spiez', 'Interlaken Ost', 'Höheweg, Interlaken'],
+    n: 6, date: '2027-05-17', weekday: '周一', tzCity: 'Grindelwald (UTC+2)',
+    title: '米兰 → 瑞士格林德瓦', theme: '丝滑入瑞',
+    stay: 'Derby Swiss Quality Hotel · 格林德瓦火车站旁', transport: '跨国 EC 快车 → Spiez 换车 → Interlaken Ost → Grindelwald',
+    routeDay: ['Milano Centrale', 'Spiez', 'Interlaken Ost', 'Grindelwald'],
     events: [
-      { time: '08:30 – 09:30', type: 'rest', title: '米兰早晨咖啡 · 退房', desc: '在酒店或中央车站附近吃 cornetto + cappuccino。' },
-      { time: '09:30 – 10:20', type: 'food', title: 'Milano Centrale 二楼 Mercato Centrale 打包午餐', place: 'Mercato Centrale Milano', desc: '<em>米兰中央车站二楼有 Mercato Centrale 分店</em>。推荐 <em>Panino con Bresaola（风干牛肉三明治）+ Focaccia + Cannoli 甜点 + 一瓶水</em>。<em>上车前上好厕所</em>。' },
-      { time: '10:30 – 14:30', type: 'transit', title: '米兰 → Spiez → 因特拉肯东站', tag: '需订票', desc: '跨国 EC 列车经辛普朗、Lötschberg 隧道到 Spiez，换车 20 分钟到 Interlaken Ost。窗外从意式古建切换到瑞士雪山湖泊。<em>车上吃打包的午餐</em>。' },
-      { time: '14:30 – 15:30', type: 'rest', title: '入住 · 休息', desc: '把行李放下，喝杯热巧克力。' },
-      { time: '16:00 – 18:00', type: 'attraction', title: 'Höheweg 大街 · Höhematte 草坪', place: 'Höhematte, Interlaken', desc: '因特拉肯主街慢慢逛，草坪正对少女峰雪顶（只看风景，不上山），滑翔伞从头顶落下。' },
+      { time: '08:30 – 09:30', type: 'rest', title: '米兰早晨咖啡 · 简单早餐', desc: '在酒店或中央车站附近吃 cornetto + cappuccino，意式起手。' },
+      { time: '09:30 – 10:20', type: 'food', title: 'Milano Centrale 二楼 Mercato Centrale 打包午餐', place: 'Mercato Centrale Milano', desc: '<em>米兰中央车站二楼有 Mercato Centrale 分店</em>（跟佛罗伦萨同品牌），几十家档口。推荐 <em>Panino con Bresaola（风干牛肉三明治）+ Focaccia 白披萨 + Cannoli 甜点 + 一瓶水</em>，够两个人吃 6h 车程。<em>上车前 10 min 上厕所</em>（车上厕所窄）。' },
+      { time: '10:30 – 16:30', type: 'transit', title: '米兰 → 因特拉肯东站 → 格林德瓦', tag: '需订票', desc: '跨国 EC 直达列车（Milano C. → Brig/Spiez → Interlaken Ost → Grindelwald），实际含换乘约 5.5-6h。窗外从意式古建切换到瑞士雪山湖泊童话木屋。<em>瑞士段提前在 SBB 买 Supersaver 特价票</em>。<em>车上从容吃刚才打包的午餐 + 甜点</em>，中途换车 15-20 min 可以顺便买瑞士巧克力。' },
+      { time: '17:00 – 20:00', type: 'rest', title: '入住 · 晚餐 · 阿尔卑斯山谷傍晚', place: 'Derby Swiss Quality Hotel, Grindelwald', desc: '酒店就在格林德瓦火车站旁，下车即到。晚餐首推 <em>Rösti（土豆饼配奶酪火腿）</em> 或 <em>Fondue 芝士火锅</em>，看月色照雪山。' },
+    ],
+  },
+  {
+    n: 7, date: '2027-05-18', weekday: '周二', tzCity: 'Grindelwald (UTC+2)',
+    title: '劳特布龙嫩山谷 · Wengen', theme: '瀑布山谷 · 无车小镇',
+    stay: '同上', transport: 'BOB 小火车 + Wengen 齿轨小火车（单买票，SBB Mobile）',
+    routeDay: ['Grindelwald', 'Lauterbrunnen', 'Staubbachfall', 'Wengen'],
+    events: [
+      { time: '08:00 – 09:00', type: 'rest', title: '木屋早餐', desc: '不赶时间，慢慢吃。' },
+      { time: '09:00 – 09:45', type: 'transit', title: '格林德瓦 → 劳特布龙嫩', desc: 'BOB 小火车到 Zweilütschinen 换车去 Lauterbrunnen，约 40 分钟。SBB Mobile 买票。' },
+      { time: '09:45 – 11:30', type: 'attraction', title: '劳特布龙嫩山谷 · 施陶巴赫瀑布', place: 'Staubbachfall, Lauterbrunnen', tag: '⭐经典', desc: '"72 道瀑布的山谷"。从车站沿主街平路走 10 分钟到 300 米高的施陶巴赫瀑布脚下，<em>木屋、草坡、悬崖瀑布同框</em>，是瑞士最经典的明信片画面。' },
+      { time: '11:45 – 12:00', type: 'transit', title: 'Lauterbrunnen → Wengen 小火车', desc: '齿轨小火车 13 分钟上到半山腰的小镇，<em>坐车就到，不用爬山</em>。' },
+      { time: '12:00 – 15:00', type: 'attraction', title: 'Wengen 无车小镇 · 午餐', place: 'Wengen', desc: '小镇不通汽车，安静干净。找一家观景露台吃午饭，<em>正对少女峰和劳特布龙嫩山谷</em>。饭后在镇上慢慢逛。' },
+      { time: '15:00 – 16:30', type: 'transit', title: 'Wengen → Lauterbrunnen → 格林德瓦', desc: '原路坐小火车回格林德瓦，约 1 小时。' },
+      { time: '16:30 – 18:00', type: 'rest', title: '回酒店休息', desc: '' },
       { time: '18:30 – 20:00', type: 'food', title: '晚餐 · 芝士火锅 (Fondue)', desc: '瑞士国民美食，浸法棍搭白葡萄酒。' },
     ],
   },
   {
-    n: 8, date: '2027-05-19', weekday: '周三', tzCity: 'Interlaken (UTC+2)',
+    n: 8, date: '2027-05-19', weekday: '周三', tzCity: 'Grindelwald (UTC+2)',
     title: '格林德瓦小镇 · 布里恩茨湖', theme: '上午雪山小镇 · 下午蒂芙尼蓝湖',
     stay: '同上', transport: 'BOB 小火车 + 布里恩茨湖游船 + 103 路公交（单买票，SBB Mobile）',
-    routeDay: ['Interlaken Ost', 'Grindelwald', 'Interlaken Ost', 'Iseltwald'],
+    routeDay: ['Grindelwald', 'Interlaken Ost', 'Iseltwald'],
     events: [
-      { time: '08:30 – 09:10', type: 'transit', title: '因特拉肯东站 → 格林德瓦', desc: 'BOB 小火车约 30 分钟一班，35 分钟到。<em>⚠️ 列车在 Zweilütschinen 一分为二</em>，上车时认准车厢上写着 Grindelwald 的那几节，坐错会去 Lauterbrunnen。' },
-      { time: '09:15 – 11:30', type: 'attraction', title: '格林德瓦小镇漫步', place: 'Grindelwald', desc: '沿 Dorfstrasse 主街慢慢走，<em>上午阳光正打在艾格峰北壁上</em>，小木屋、教堂、草坡和雪山同框。不坐缆车，镇上走走就很美。车站旁 Coop 可以买瑞士巧克力当手信。' },
-      { time: '11:45 – 12:20', type: 'transit', title: '格林德瓦 → 因特拉肯东站', desc: '原路小火车返回。' },
+      { time: '08:00 – 09:00', type: 'rest', title: '木屋早餐', desc: '' },
+      { time: '09:00 – 11:30', type: 'attraction', title: '格林德瓦小镇漫步', place: 'Grindelwald', desc: '沿 Dorfstrasse 主街慢慢走，<em>上午阳光正打在艾格峰北壁上</em>，小教堂、木屋、草坡和雪山同框。车站旁 Coop 可以买瑞士巧克力当手信。' },
+      { time: '11:45 – 12:20', type: 'transit', title: '格林德瓦 → 因特拉肯东站', desc: 'BOB 小火车 35 分钟，约 30 分钟一班。' },
       { time: '12:20 – 13:15', type: 'food', title: '东站附近午饭', desc: '车站旁 Coop / Migros 餐厅简餐最快最省。' },
-      { time: '13:30 – 14:15', type: 'transit', title: '布里恩茨湖游船 → Iseltwald', place: 'Interlaken Ost Schiffstation', tag: '看船期', desc: '码头就在东站后面。<em>5 月 6 日起是夏季船期</em>，出发前在 BLS 官网查 2027 年具体开船时间，下午通常有几班。湖水是蒂芙尼蓝色。' },
+      { time: '13:30 – 14:15', type: 'transit', title: '布里恩茨湖游船 → Iseltwald', place: 'Interlaken Ost Schiffstation', tag: '看船期', desc: '码头就在东站后面。<em>5 月 6 日起是夏季船期</em>，出发前在 BLS 官网查 2027 年具体开船时间。湖水是蒂芙尼蓝色。' },
       { time: '14:15 – 15:45', type: 'attraction', title: 'Iseltwald 湖畔小镇', place: 'Iseltwald', desc: '安静的湖边小村，韩剧《爱的迫降》取景地。拍照的小栈桥要投币几块法郎才能上。沿湖边慢慢走，坐下来喝杯咖啡。' },
-      { time: '16:00 – 16:30', type: 'transit', title: '103 路公交回因特拉肯', desc: '约 25 分钟，大约一小时一班；也可以等下一班船坐回去。' },
-      { time: '18:00 – 20:00', type: 'food', title: '晚餐 · Rösti (瑞士煎土豆饼)', desc: '瑞士版 Hash Brown 配奶酪培根，配一杯 Rivella 完美收尾。' },
+      { time: '16:00 – 17:15', type: 'transit', title: '103 路公交 → 东站 → 小火车回格林德瓦', desc: '公交约 25 分钟，再坐小火车 35 分钟。<em>⚠️ 东站发车的小火车在 Zweilütschinen 一分为二</em>，认准写着 Grindelwald 的车厢。' },
+      { time: '18:30 – 20:00', type: 'food', title: '晚餐 · Rösti (瑞士煎土豆饼)', desc: '瑞士版 Hash Brown 配奶酪培根，配一杯 Rivella 完美收尾。' },
     ],
   },
   {
     n: 9, date: '2027-05-20', weekday: '周四', tzCity: 'Paris (UTC+2)',
     title: '瑞士 → 法国巴黎', theme: '光影塞纳河',
-    stay: 'Hotel Queen Mary Opera · 8 区 Madeleine', transport: '瑞铁到 Basel 换 TGV Lyria → Paris Gare de Lyon（约 5h30）+ 地铁 14 号线',
-    routeDay: ['Interlaken Ost', 'Basel SBB', 'Paris Gare de Lyon', 'Hotel Queen Mary Opera, Paris', 'Trocadéro', 'Tour Eiffel'],
+    stay: 'Hotel Queen Mary Opera · 8 区 Madeleine', transport: '瑞铁 → Basel 换 TGV → Paris Gare de Lyon（约 5h30）+ 地铁 14 号线',
+    routeDay: ['Grindelwald', 'Basel SBB', 'Paris Gare de Lyon', 'Trocadéro', 'Tour Eiffel'],
     events: [
-      { time: '07:30 – 08:45', type: 'food', title: '早餐 · Coop 打包午餐', place: 'Coop Interlaken Ost', desc: '东站旁 Coop 打包：瑞士三明治 + Bircher 燕麦杯 + 瑞士牛奶巧克力 + Rivella。5.5h 车程要吃得住。' },
-      { time: '09:00 – 14:30', type: 'transit', title: '因特拉肯 → 巴塞尔 → 巴黎里昂车站', tag: '需订票', desc: '路线：Interlaken Ost → Bern → Basel SBB → <em>TGV Lyria 直达 Paris Gare de Lyon</em>（Basel 同站换车）。瑞士段在 SBB 买特价票，TGV 提前 2 个月在 SNCF Connect 买早鸟。<em>车上吃打包的瑞士零食</em>。' },
-      { time: '14:45 – 15:30', type: 'transit', title: '里昂车站 → 酒店', place: 'Hotel Queen Mary Opera, Paris', desc: '<em>地铁 14 号线 Gare de Lyon → Madeleine 直达约 10 分钟</em>，出站步行约 5 分钟到酒店。' },
-      { time: '15:30 – 16:30', type: 'rest', title: '入住 · 放行李', desc: '把重行李丢下再出门。' },
+      { time: '07:30 – 08:45', type: 'food', title: '木屋早餐 · Coop 打包午餐', place: 'Coop Grindelwald', desc: '瑞士早餐后 08:00 去 <em>Grindelwald 火车站旁 Coop 超市</em> 打包：瑞士三明治 + Bircher 燕麦杯 + 瑞士牛奶巧克力 + Rivella（瑞士国民饮料）+ Emmi 咖啡。5.5h 车程要吃得住。' },
+      { time: '09:00 – 14:30', type: 'transit', title: '格林德瓦 → 巴塞尔 → 巴黎里昂', tag: '需订票', desc: '路线：Grindelwald → Interlaken Ost (30 min) → Bern → Basel SBB → <em>TGV Lyria 直达 Paris Gare de Lyon</em>（Basel 不用换站，只换轨）。瑞士段在 SBB 买 Supersaver 特价票，TGV Lyria 提前 2 个月在 SNCF Connect 买早鸟（€29 起）；也可以在 SBB 直接买联程票。<em>车上从容吃刚才打包的瑞士零食</em>。' },
+      { time: '15:00 – 16:30', type: 'rest', title: '地铁到酒店 · 放行李', place: 'Hotel Queen Mary Opera, Paris', desc: '<em>地铁 14 号线 Gare de Lyon → Madeleine 直达约 10 分钟</em>，出站步行 5 分钟到酒店。把重行李丢下再出门。' },
       { time: '16:30 – 18:00', type: 'attraction', title: '夏乐宫 · 埃菲尔铁塔全景', place: 'Trocadéro, Paris', desc: '铁塔正面机位，怎么拍怎么美。' },
-      { time: '18:00 – 19:30', type: 'food', title: '铁塔附近法式晚餐（游船前吃）', desc: '法国 21:00 后大厨房陆续关。铁塔附近有很多 brasserie，早点吃。' },
+      { time: '18:00 – 19:30', type: 'food', title: '铁塔附近法式晚餐（游船前吃）', desc: '<em>游船 18:30-20:30 太晚才吃</em>，法国 21:00 后大厨房陆续关。铁塔附近有很多 brasserie，早点吃暖胃。' },
       { time: '19:30 – 21:30', type: 'attraction', title: '塞纳河游船 (Bateaux Mouches)', place: 'Bateaux Mouches, Paris', desc: '在日落余晖中静静看圣母院、卢浮宫外景滑过。' },
     ],
   },
@@ -664,9 +659,9 @@ const days = [
     events: [
       { time: '10:00 – 12:00', type: 'attraction', title: '凯旋门外景 + 香榭丽舍大街', place: 'Arc de Triomphe, Paris', desc: '<em>只拍外景不登顶</em>（登顶要爬 284 级螺旋楼梯，为晚上卢浮宫留体力）。散步香街到杜乐丽方向。' },
       { time: '12:30 – 14:00', type: 'food', title: '香街法式午餐', desc: '选一家 brasserie 慢慢吃，牛排薯条 + 一杯红酒。' },
-      { time: '14:00 – 17:00', type: 'rest', title: '🏨 回酒店午休 3h', desc: '<em>今天最关键的一件事</em>：午休 3h 是晚上逛卢浮宫的前提。' },
-      { time: '17:30 – 18:30', type: 'food', title: '塞纳河边 Brasserie 简餐', place: 'Seine River, Paris', desc: '⚠️ <em>这时段法国餐厅正在午休关厨房</em>，只有 <b>Brasserie（法式啤酒馆）</b>全天营业。' },
-      { time: '19:00 – 21:45', type: 'attraction', title: '卢浮宫夜游 · 直奔三宝', place: 'Musée du Louvre, Paris', tag: '周五夜场', desc: '<em>周五延长至 21:45 开放</em>，旅行团已散，人潮减半。<em>专注三宝</em>：蒙娜丽莎 · 胜利女神 · 断臂维纳斯，2.5h 从容看完。出门拍发光玻璃金字塔。' },
+      { time: '14:00 – 17:00', type: 'rest', title: '🏨 回酒店午休 3h', desc: '<em>今天最关键的一件事</em>：把电用来充电。前面 5 天的博物馆疲劳到今天会集中爆发，午休 3h 是晚上顶级艺术享受的前提。' },
+      { time: '17:30 – 18:30', type: 'food', title: '塞纳河边 Brasserie 简餐', place: 'Seine River, Paris', desc: '⚠️ <em>这时段法国餐厅正在午休关厨房</em>，只有 <b>Brasserie（法式啤酒馆）</b>全天营业。走去卢浮宫路上找一家 Brasserie 吃三明治或牛排薯条，为晚上卢浮宫充电。' },
+      { time: '19:00 – 21:45', type: 'attraction', title: '卢浮宫夜游 · 直奔三宝', place: 'Musée du Louvre, Paris', tag: '周五夜场', desc: '<em>周五延长至 21:45 开放</em>，19:00 入场刚好错过晚饭高峰。旅行团已散，人潮减半。<em>专注三宝</em>：蒙娜丽莎 · 胜利女神 · 断臂维纳斯，2.5h 从容看完。出门拍发光玻璃金字塔。' },
     ],
   },
   {
@@ -675,9 +670,9 @@ const days = [
     stay: '飞机上', transport: '地铁 / 步行 → Roissybus（Opéra 发车）或 Uber 至 CDG',
     routeDay: ['Sacré-Cœur', 'Galeries Lafayette', 'CDG Airport'],
     events: [
-      { time: '09:00 – 11:30', type: 'attraction', title: '蒙马特高地 · 圣心大教堂 · 爱墙', place: 'Basilique du Sacré-Cœur, Paris', desc: '晨间人少，<em>避开绑彩绳骗术</em>。' },
-      { time: '12:00 – 14:30', type: 'attraction', title: '老佛爷百货 · 终极购物 · 退税', place: 'Galeries Lafayette Haussmann, Paris', desc: '百货公司内自助机可直接扫描打印退税单。离酒店步行约 5 分钟，买完先回酒店取行李。' },
-      { time: '15:30 →', type: 'transit', title: '奔向 CDG 机场 · PABLO 电子退税 · 登机', place: 'Charles de Gaulle Airport, Paris', tag: '⚠️核对航班', desc: '<em>Roissybus 在 Opéra 发车，直达 CDG 约 70 分钟、€16/人</em>；行李多就叫 Uber。<em>起飞前 4 小时出发</em>，到机场先做 PABLO 电子退税再托运。' },
+      { time: '09:00 – 11:30', type: 'attraction', title: '蒙马特高地 · 圣心大教堂 · 爱墙', place: 'Basilique du Sacré-Cœur, Paris', desc: '晨间人少，<em>避开黑人绑彩绳骗术</em>。' },
+      { time: '12:00 – 14:30', type: 'attraction', title: '老佛爷百货 · 终极购物 · 退税', place: 'Galeries Lafayette Haussmann, Paris', desc: '百货公司内自助机可直接扫描打印退税单。' },
+      { time: '15:30 →', type: 'transit', title: '奔向 CDG 机场 · PABLO 电子退税 · 登机', place: 'Charles de Gaulle Airport, Paris', tag: '⚠️核对航班', desc: '<em>Roissybus 在 Opéra 发车（离酒店步行约 10 分钟），直达 CDG 约 70 分钟、€16/人</em>；行李多就叫 Uber。<em>起飞前 4 小时出发</em>，到机场先做 PABLO 电子退税再托运。' },
     ],
   },
   {
@@ -692,62 +687,66 @@ const days = [
 ];
 
 const bookings = [
-  { name: '万神殿', when: '提前 1 个月官网预约', hint: '5.12 傍晚场 · 5 € 门票，预约免排队', url: 'https://portale.museiitaliani.it/b2c/buyTicketless/33f77159-0acd-40c4-8524-701f33aae108' },
-  { name: '梵蒂冈博物馆', when: '提前 1-2 个月', hint: '5.13 周四上午场 · 周日闭馆', url: 'https://tickets.museivaticani.va/' },
-  { name: '圣彼得大教堂', when: '不用预约', hint: '5.14 早上 7:30 直接去 · 免费 · 遮肩遮膝', url: 'https://www.basilicasanpietro.va/en' },
-  { name: '罗马斗兽场 + 古罗马广场', when: '提前 1 个月', hint: '5.14 下午 14:30 场 · 分时段票秒空', url: 'https://ticketing.colosseo.it/zh/categorie/singoli-1-8-persone/' },
-  { name: '学院美术馆', when: '提前 1 个月', hint: '5.15 周六 14:00 场 · 大卫像原作 · 周一闭馆', url: 'https://webshop.b-ticket.com/' },
-  { name: '乌菲兹美术馆', when: '提前 1 个月', hint: '5.16 周日 08:30 首场 · 周一闭馆', url: 'https://www.uffizi.it/en/' },
-  { name: '米兰大教堂', when: '提前订电梯票', hint: '5.17 周一下午 · 直接上屋顶森林', url: 'https://ticket.duomomilano.it' },
+  { name: '罗马斗兽场', when: '提前 1 个月', hint: '整点分时段票秒空', url: 'https://ticketing.colosseo.it/zh/categorie/singoli-1-8-persone/' },
+  { name: '万神殿', when: '提前 1 个月官网预约', hint: '2023 起收 5 € 门票，官网预约可免排队；打不开就现场排（走最左 cash 通道最快）', url: 'https://portale.museiitaliani.it/b2c/buyTicketless/33f77159-0acd-40c4-8524-701f33aae108' },
+  { name: '梵蒂冈博物馆', when: '签证下就买', hint: '推荐团队讲解票可直通圣彼得', url: 'https://tickets.museivaticani.va/' },
+  { name: '圣彼得大教堂', when: '提前 1 个月', hint: '或早上 7 点最早去几乎不排', url: 'https://booking.basilicasanpietro.va/' },
+  { name: '乌菲兹美术馆', when: '提前 1 个月', hint: '强烈建议 08:30 首场', url: 'https://www.uffizi.it/en/' },
+  { name: '学院美术馆', when: '提前 1 个月', hint: '大卫像原作', url: 'https://webshop.b-ticket.com/' },
+  { name: '圣母百花大教堂', when: '提前 1 个月', hint: '登顶必约；进堂内不能背双肩包', url: 'https://www.museumflorence.com/' },
+  { name: '米兰大教堂', when: '提前订电梯票', hint: '直接上屋顶森林', url: 'https://ticket.duomomilano.it' },
   { name: '布里恩茨湖游船时刻表', when: '出发前 1 个月查', hint: '5.19 下午 Interlaken Ost → Iseltwald · 上船买票即可', url: 'https://www.bls-schiff.ch/en' },
-  { name: '卢浮宫（周五夜场）', when: '提前 1 个月', hint: '5.21 周五 19:00 入场 · 周二闭馆', url: 'https://ticket.louvre.fr/nocturne-gratuite' },
-  { name: '塞纳河游船', when: '官网提前买', hint: 'Bateaux Mouches · 官网买每人便宜 3 €', url: 'https://www.bateaux-mouches.fr/' },
-  { name: 'Italo（意大利高铁）', when: '提前 30-60 天', hint: '罗马 → 佛罗伦萨 → 米兰', url: 'https://www.italotreno.it/en' },
-  { name: 'Trenitalia', when: '提前 30-60 天', hint: 'Italo 备选 · 也卖米兰 → 瑞士 EC', url: 'https://www.trenitalia.com' },
-  { name: 'SBB（瑞铁）', when: '提前 1-2 个月', hint: '米兰 → 因特拉肯 · 因特拉肯 → Basel，买 Supersaver 特价票', url: 'https://www.sbb.ch/en' },
-  { name: 'SNCF Connect（TGV Lyria）', when: '提前 2 个月', hint: 'Basel → 巴黎 · 早鸟 €29 起', url: 'https://www.sncf-connect.com/' },
+  { name: '卢浮宫（周五夜场）', when: '提前 1 个月', hint: '18:30 入场', url: 'https://ticket.louvre.fr/nocturne-gratuite' },
+  { name: '塞纳河游船', when: '现场 / 飞猪', hint: 'Bateaux Mouches 品牌', url: 'https://www.bateaux-mouches.fr/' },
+  { name: 'SNCF Connect（法国 TGV）', when: '2027.3 中旬（提前 2 个月）', hint: '巴塞尔 → 巴黎 早鸟最便宜', url: 'https://www.sncf-connect.com/' },
+  { name: 'SBB（瑞铁）', when: '提前 1-2 个月', hint: '米兰 → 格林德瓦 · 格林德瓦 → Basel，买 Supersaver 特价票', url: 'https://www.sbb.ch/en' },
+  { name: 'Italo（意大利高铁）', when: '提前 30 天', hint: '罗马-佛罗伦萨-米兰', url: 'https://www.italotreno.it/en' },
+  { name: 'Trenitalia', when: '提前 30 天', hint: 'Italo 备选', url: 'https://www.trenitalia.com' },
 ];
 
 const todos = [
-  // ═══ Tier 0 · 现在 · 机票酒店占位 + 签证 ═══
-  { text: '<b>📅 现在（2026.12）</b>：机票和酒店都订<b>可免费取消</b>的，先占位，等签证下来再确认', done: false },
-  { text: '<b>📅 2026.12 - 2027.1 初</b>：<b>签证预备</b>—— 找公司开在职证明 · 检查护照有效期（&gt; 2027.8.23）· 整理户口本 · 确认妈妈退休金流水银行', done: false },
-  { text: '<b>📅 2027.1 上旬</b>：<b>签证材料集齐</b>—— 在职证明 + 存款证明 + 6 个月流水 · 妈妈退休证复印 · 英文行程单 · 买 €30,000+ 境外医疗保险', done: false },
+  // ═══ Tier 0 · 现在（2026.10-11）· 机票占位 ═══
+  { text: '<b>📅 现在（2026.10-11）</b>：预订<b>可全退款</b>的国际机票（国航 / 意航 / 法航 · 选 Y 或 M 舱可退，或用航司 48h 免费取消政策），2 人合计 ¥18,000-20,000。<em>用可退款票占位，等签证下来再确认</em>', done: false },
+  { text: '<b>📅 2026.12 - 2027.1 初</b>：<b>签证预备</b>—— 找银行开户咨询在职证明流程 · 检查护照有效期（&gt; 2027.8.23）· 整理户口本 · 确认妈妈退休金流水银行', done: false },
+  { text: '<b>📅 2027.1 上旬</b>：<b>签证材料集齐</b>—— 银行开在职证明 + 存款证明 + 6 个月流水 · 妈妈退休证复印 · 写英文行程单 · 买 €30,000+ 境外医疗保险', done: false },
   { text: '<b>📅 2027.1 上旬</b>：VFS Global 官网预约 1 月下 ~ 2 月初的递签时段', done: false },
   { text: '<b>📅 2027.1 中 ~ 2 月初 ⭐</b>：<b>本人亲赴 VFS 递签</b>（2 人一起，含指纹采集）· 见签证专题页详细流程', done: false },
-  { text: '<b>📅 2027.2 - 3 初</b>：拿到签证 → 立刻检查有效期覆盖 5.11 - 5.24 → 确认机票', done: false },
+  { text: '<b>📅 2027.2 - 3 初</b>：拿到签证 → 立刻检查有效期覆盖 5.11 - 5.24 → 确认机票或改期', done: false },
 
-  // ═══ Tier 1 · 出发前 2 个月 · 跨国火车早鸟 ═══
+  // ═══ Tier 1 · 出发前 2 个月 · 跨国火车早鸟（不买 Swiss Travel Pass，单买更省） ═══
   { text: '<b>📅 2027.3 中</b>：SNCF Connect 买 <b>5.20 Basel → Paris Gare de Lyon</b> TGV Lyria 早鸟票（€29 起）', done: false },
-  { text: '<b>📅 2027.3 中</b>：SBB 买 <b>5.20 Interlaken Ost → Basel SBB</b> Supersaver 特价票，时间对上 TGV', done: false },
-  { text: '<b>📅 2027.3 中</b>：SBB / Trenitalia 买 <b>5.18 Milano → Spiez → Interlaken Ost</b> 跨国 EC 早鸟票', done: false },
+  { text: '<b>📅 2027.3 中</b>：SBB 买 <b>5.20 Grindelwald → Basel SBB</b> Supersaver 特价票，时间对上 TGV', done: false },
+  { text: '<b>📅 2027.3 中</b>：SBB 买 <b>5.17 Milano Centrale → Interlaken Ost</b> 跨国 EC Supersaver 早鸟票', done: false },
 
-  // ═══ Tier 2 · 出发前 1 个月 · 意大利高铁 + 全部景点 ═══
-  { text: '<b>📅 2027.4 月初</b>：Italo/Trenitalia 抢 <b>5.15 Roma → Firenze</b> 早鸟票（€19-39）', done: false },
-  { text: '<b>📅 2027.4 月初</b>：Italo/Trenitalia 抢 <b>5.17 Firenze → Milano</b> 早鸟票（€19-39）', done: false },
-  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.12 傍晚</b> 万神殿（5 € 门票，免排队）', done: false },
-  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.13 周四上午</b> 梵蒂冈博物馆 + 西斯廷', done: false },
-  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.14 周五 14:30</b> 斗兽场 + 古罗马广场 + 帕拉丁山联票', done: false },
-  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.15 周六 14:00</b> 学院美术馆（大卫像原作）', done: false },
-  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.16 周日 08:30</b> 乌菲兹美术馆（周日人多，一定抢首场）', done: false },
-  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.17 周一下午</b> 米兰大教堂 + 屋顶电梯票', done: false },
+  // ═══ Tier 2 · 出发前 1 个月（意大利高铁 + 全部景点） ═══
+  { text: '<b>📅 2027.4 月初</b>：Italo/Trenitalia 抢 <b>5.14 Roma → Firenze</b> 早鸟票（€19-39）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：Italo/Trenitalia 抢 <b>5.16 Firenze → Milano</b> 早鸟票（€19-39）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.12 下午</b> 罗马斗兽场 · 分时段票秒空', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.12 下午</b> 万神殿（5 € 门票，免排队）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.13 上午</b> 梵蒂冈博物馆 + 西斯廷（推荐团队讲解票，可直通圣彼得）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.13 下午</b> 圣彼得大教堂（或选清晨 07:00 现场，几乎不排队）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.14 下午</b> 学院美术馆（大卫像原作）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：决定是否登圣母百花大教堂圆顶，若登需 <b>5.14</b> 单独约（现场无票）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.15 上午 08:30</b> 乌菲兹美术馆（早场分时段每 15 min 一场，抢不到 08:30 选 09:00/09:15）', done: false },
+  { text: '<b>📅 2027.4 月初</b>：预约 <b>5.16 下午</b> 米兰大教堂 + 屋顶电梯票', done: false },
   { text: '<b>📅 2027.4 月初</b>：预约 <b>5.21 周五 19:00</b> 卢浮宫夜场（延长至 21:45）', done: false },
-  { text: '<b>📅 2027.4 中</b>：BLS 官网查 <b>5.19</b> 布里恩茨湖 Interlaken Ost → Iseltwald 下午开船时间', done: false },
 
   // ═══ Tier 3 · 出发前 2 周 ═══
   { text: '<b>📅 出发前 2 周（2027.4 下）</b>：办境外流量卡 / eSIM（Airalo / 3HK）· 覆盖意瑞法 3 国', done: false },
-  { text: '<b>📅 出发前 2 周</b>：准备一件防风外套（瑞士 5 月早晚 5-10 °C）', done: false },
+  { text: '<b>📅 出发前 2 周</b>：准备一件防风外套（瑞士 5 月早晚 5-10 °C，游船甲板风大）', done: false },
+  { text: '<b>📅 出发前 2 周</b>：办境外旅行保险（含医疗）', done: false },
 
   // ═══ Tier 4 · 出发前 1 周 ═══
-  { text: '<b>📅 出发前 1 周（2027.5 上）</b>：下载所有 App 并注册：Citymapper / SBB Mobile / SNCF Connect / Italo / Bonjour RATP / Uber', done: false },
+  { text: '<b>📅 出发前 1 周（2027.5 上）</b>：下载所有 App 并注册：Citymapper / SBB Mobile（绑好信用卡）/ SNCF Connect / Italo / Bonjour RATP / Uber', done: false },
   { text: '<b>📅 出发前 1 周</b>：手机 NFC 支付确认（Apple Pay / Google Pay），罗马 / 米兰 / 巴黎地铁都靠这个', done: false },
   { text: '<b>📅 出发前 1 周</b>：打印所有预订二维码 PDF，机场纸质版备份', done: false },
-  { text: '<b>📅 出发前 1 周</b>：兑换现金 <b>€300 + CHF 100</b> 应急（瑞士小镇小店、栈桥投币）', done: false },
+  { text: '<b>📅 出发前 1 周</b>：兑换现金 <b>€300 + CHF 100</b> 应急（万神殿 cash only、瑞士小费）', done: false },
 
-  // ═══ Tier 5 · 出发前 1-2 天 ═══
-  { text: '<b>📅 出发前 1-2 天</b>：Google Maps 离线包下载：罗马 / 佛罗伦萨 / 米兰 / 因特拉肯 / 巴黎 5 城', done: false },
+  // ═══ Tier 5 · 出发前 1-2 天 & 到达激活 ═══
+  { text: '<b>📅 出发前 1-2 天</b>：Google Maps 离线包下载：罗马 / 佛罗伦萨 / 米兰 / 格林德瓦 / 巴黎 5 城', done: false },
   { text: '<b>📅 出发前 1-2 天</b>：核对护照有效期 &gt; 6 个月 · 检查申根签证页 · 打印回程机票行程单', done: false },
-  { text: '<b>📅 5.19 当天</b>：SBB Mobile 买 Interlaken Ost ⇄ Grindelwald 往返票 · 游船上船买票', done: false },
+  { text: '<b>📅 5.18-19 当天</b>：SBB Mobile 买当天要坐的小火车 / 公交票 · 游船在码头或船上买票', done: false },
+  { text: '<b>📅 5.18-19 每天早上</b>：看天气，哪天更晴就先去劳特布龙嫩山谷，两天可以对调', done: false },
 ];
 
 const packingList = [
@@ -816,10 +815,10 @@ const packingList = [
     ]
   },
   {
-    icon: '🏔️', name: '瑞士湖区', items: [
+    icon: '🏔️', name: '瑞士小镇', items: [
       { text: '防风外套', note: '5 月早晚 5-10 °C，游船甲板风大' },
       { text: '薄手套 + 帽子' },
-      { text: '高倍防晒霜 + 墨镜', note: '湖面反光强' },
+      { text: '高倍防晒霜 + 墨镜', note: '雪山湖面反光强' },
       { text: '保温水杯', note: '瑞士瓶装水贵' },
     ]
   },
@@ -841,10 +840,10 @@ const packingList = [
 
 const tips = [
   { title: '教堂着装要求', body: '圣彼得 / 米兰大教堂 / 圣母百花均要求<b>遮肩遮膝</b>，男士不能穿短裤或无袖。夏天薄外套 + 长裙 / 长裤是稳妥搭配，安检可能会拦下背心和短裙。' },
-  { title: '罗马 · 圣彼得清晨', body: '圣彼得大教堂 7:00 开门，<b>早上 7:30 前到几乎不用排</b>。殿内空旷，能看到信众晨祷，仪式感拉满。免费，不用预约。' },
-  { title: '梵蒂冈 · 分两天看', body: '博物馆和圣彼得大教堂<b>分开两天去</b>：博物馆约好上午场，看完就回酒店休息；教堂留到第二天清晨，人少又不累。' },
+  { title: '罗马 · 圣彼得清晨', body: '早上 7:00 最早去圣彼得，几乎不用排。殿内空旷，能围观信教群众唱经、下跪，仪式感拉满。' },
+  { title: '梵蒂冈 · 讲解团票', body: '买个团队讲解票可以从博物馆<b>直接不排队去圣彼得</b>，半天逛完。或只看教堂内部就直接去博物馆排队。' },
   { title: 'B 站预习', body: '乌菲兹推荐两个视频：① 顾爷 AAAAA 博物馆系列（20 min，出发前看）；② P3 一个多小时精讲（进馆边看边找）。' },
-  { title: '瑞士 · 不买通票更省', body: '只坐几段火车 + 一次湖船，<b>不上山就不用买 Swiss Travel Pass</b>，在 SBB Mobile 单买特价票就行，2 人能省 ¥2,000 以上。' },
+  { title: '瑞士 · 不买通票更省', body: '只逛小镇、不上山的话，<b>不用买 Swiss Travel Pass</b>。每段在 SBB Mobile 单买，跨城火车提前买 Supersaver 特价票，2 人能省约 ¥1,800。' },
 ];
 
 /* ============================================================
